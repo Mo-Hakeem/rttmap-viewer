@@ -1,0 +1,47 @@
+{
+  "name": "rttmap-viewer",
+  "displayName": "RttMap — RTT Telemetry Decoder",
+  "description": "Decode SEGGER RTT channels from RAM dumps or text captures: channel streams, structured event extraction, and milestone detection for embedded bring-up.",
+  "version": "0.1.0",
+  "publisher": "MohamedHakeem",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/Mo-Hakeem/rttmap-viewer.git" },
+  "keywords": ["rtt", "segger", "jlink", "telemetry", "embedded", "debug"],
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Visualization", "Other"],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "rttmap.rttView",
+        "displayName": "RttMap Decoder",
+        "selector": [
+          { "filenamePattern": "*.rtt" },
+          { "filenamePattern": "*.rttlog" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      { "command": "rttmap.openDecoder", "title": "Open RttMap Decoder", "icon": "$(terminal)" }
+    ],
+    "menus": {
+      "editor/title": [
+        { "command": "rttmap.openDecoder", "when": "resourceLangId == binary || resourceLangId == plaintext", "group": "navigation" }
+      ]
+    },
+    "configuration": {
+      "title": "RttMap",
+      "properties": {
+        "rttmap.ramBase": {
+          "type": "string",
+          "default": "0x20000000",
+          "description": "Base address of the RAM dump region (for resolving RTT pointers)"
+        }
+      }
+    }
+  },
+  "scripts": { "vscode:prepublish": "npm run compile", "compile": "tsc -p ./", "watch": "tsc -watch -p ./", "test": "npm run compile && node --test test/" },
+  "devDependencies": { "@types/node": "20.0.0", "@types/vscode": "^1.85.0", "typescript": "^5.4.0" }
+}
